@@ -36,9 +36,16 @@ Six subjects that would sit well next to the existing sets:
 ## Converting
 
 ```bash
-cd "~/Library/Mobile Documents/com~apple~CloudDocs/Documents/Developer/web-dev/ascii_python"
-python3 convert_to_ascii.py ~/Downloads/nebula.mp4 --name nebula --columns 180 --fps 24 \
-  --out ~/Documents/dev/goth-os/ascii-frames
+# $HOME, not ~: a tilde does not expand inside double quotes
+cd "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Documents/Developer/web-dev/ascii_python"
+python3 convert_to_ascii.py "$HOME/Downloads/nebula.mp4" --name nebula --columns 180 --fps 24 \
+  --out "$HOME/Documents/dev/goth-os/ascii-frames"
+
+# all six at once, if the clips are saved as ~/Downloads/<id>.mp4
+for n in nebula smoke moth orbit koi tesseract; do
+  python3 convert_to_ascii.py "$HOME/Downloads/$n.mp4" --name "$n" --columns 180 --fps 24 \
+    --out "$HOME/Documents/dev/goth-os/ascii-frames"
+done
 ```
 
 - `--columns 180` suits a 16:9 clip (≈ 46 rows); 200+ gives finer detail at a smaller type size.
