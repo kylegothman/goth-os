@@ -9,18 +9,17 @@ const LESSON_KEY = 'terminal-lessons-done';
 const MAX_LINES = 400;
 
 const BANNER: Line[] = [
-  { text: '┌──────────────────────────────────────────────┐', kind: 'accent' },
-  { text: '│  GOTH OS  ·  gsh 1.0  ·  off-world edition    │', kind: 'accent' },
-  { text: '│  more human than terminal                    │', kind: 'accent' },
-  { text: '└──────────────────────────────────────────────┘', kind: 'accent' },
+  { text: '┌──────────────────────────────────────┐', kind: 'accent' },
+  { text: '│  GOTH OS  ·  gsh 1.0                  │', kind: 'accent' },
+  { text: '└──────────────────────────────────────┘', kind: 'accent' },
   { text: 'a few commands run this desktop. the tour below walks you through them;', kind: 'out' },
   { text: 'type tutorial any time to start it over.', kind: 'out' },
 ];
 
 /**
  * A small shell that drives the desktop: launches and closes apps, switches backgrounds,
- * and walks first-time visitors through a six-step tour. Retro Ubuntu chrome, amber phosphor,
- * a little rain on the neon.
+ * and walks first-time visitors through a six-step tour. Retro Ubuntu chrome, amber phosphor
+ * with cyan accents and scanlines.
  */
 export default function Terminal() {
   const api = useContext(DesktopContext);

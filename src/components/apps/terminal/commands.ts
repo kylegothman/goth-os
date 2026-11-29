@@ -30,14 +30,13 @@ const hint = (text: string): Line => ({ text, kind: 'hint' });
 const accent = (text: string): Line => ({ text, kind: 'accent' });
 
 const FORTUNES = [
-  'Rain on the neon. Compile anyway.',
   'Every window you close is a memory the desktop keeps for 300 ms.',
   'The dock remembers which apps you opened. It does not judge.',
   'An unused ASCII frame is just a sphere waiting for its turn.',
-  'Retire the bug. Not the process.',
-  'More human than terminal.',
   'Somewhere a goldfish is swimming across 300 frames of text.',
-  'Off-world builds ship from a laptop in Richardson, TX.',
+  'This whole desktop ships from a laptop in Richardson, TX.',
+  'There are 11 backgrounds. You have seen one.',
+  'Pong has been waiting since 2023.',
 ];
 
 /** Case-insensitive match on id or title, exact first, then prefix, then substring. */
@@ -132,7 +131,7 @@ export const COMMANDS: Command[] = [
       const info = [
         `kyle@goth-os`,
         `----------------`,
-        `OS:         Goth OS v${__APP_VERSION__} (off-world edition)`,
+        `OS:         Goth OS v${__APP_VERSION__}`,
         `Host:       GitHub Pages`,
         `Kernel:     React 18 on Vite`,
         `Shell:      gsh 1.0`,
@@ -146,7 +145,7 @@ export const COMMANDS: Command[] = [
     },
   },
   {
-    name: 'fortune', usage: 'fortune', description: 'a line from the rain',
+    name: 'fortune', usage: 'fortune', description: 'a random line of questionable wisdom',
     run: () => [out(FORTUNES[Math.floor(Math.random() * FORTUNES.length)])],
   },
   {
