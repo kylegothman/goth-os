@@ -25,7 +25,7 @@ export const BACKGROUNDS: Background[] = [
   { id: 'goldfish', name: 'Goldfish', fps: 30 },
 ];
 
-export const DEFAULT_BACKGROUND = BACKGROUNDS[0];
+export const DEFAULT_BACKGROUND = BACKGROUNDS.find((bg) => bg.id === 'bubbles') ?? BACKGROUNDS[0];
 
 const STORAGE_KEY = 'desktop-background';
 

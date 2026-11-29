@@ -4,7 +4,9 @@ A retro desktop-themed portfolio site. Apps open in draggable, resizable windows
 
 **Live:** https://kylegothman.github.io/goth-os/
 
-![Project screenshot](public/images/screenshot.png)
+![The Goth OS desktop with the Bubbles ASCII background](docs/screenshots/desktop-bubbles.webp)
+
+![The Goldfish background, one of the colour sets, with the dock](docs/screenshots/desktop-goldfish.webp)
 
 ## Tech stack
 
