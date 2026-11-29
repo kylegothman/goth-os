@@ -1,9 +1,10 @@
-import { useState, useCallback, type MouseEvent } from 'react';
+import { useState, useCallback, useMemo, type MouseEvent } from 'react';
 import SideBar from './SideBar';
 import apps from '../../apps.config';
 import Window from '../base/Window';
 import GothApp from '../base/GothApp';
 import ContextMenu from '../base/ContextMenu';
+import { DesktopContext, type DesktopApi } from '../base/DesktopContext';
 import ASCIIAnimation from '../ASCIIAnimation';
 import { BACKGROUNDS, DEFAULT_BACKGROUND, loadSavedBackground, saveBackground, type Background } from '../../backgrounds';
 
@@ -129,7 +130,20 @@ export default function Desktop() {
     saveBackground(DEFAULT_BACKGROUND.id);
   }, []);
 
+  // What apps (the Terminal) may ask the desktop to do.
+  const desktopApi = useMemo<DesktopApi>(() => ({
+    apps: apps.map(({ id, title }) => ({ id, title })),
+    openWindows: apps.filter((app) => !closedWindows[app.id]).map((app) => app.id),
+    openApp,
+    closeApp,
+    background,
+    backgrounds: BACKGROUNDS,
+    setBackground: chooseBackground,
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- closeApp/chooseBackground close over current state by design
+  }), [closedWindows, openApp, background, appStack, minimizedWindows]);
+
   return (
+    <DesktopContext.Provider value={desktopApi}>
     <div
       className="h-full w-full flex flex-col items-end justify-start content-start flex-wrap-reverse pt-8 bg-transparent overflow-hidden overscroll-none window-parent"
       onContextMenu={handleContextMenu}
@@ -193,5 +207,6 @@ export default function Desktop() {
         />
       )}
     </div>
+    </DesktopContext.Provider>
   );
 }

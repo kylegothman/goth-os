@@ -5,6 +5,8 @@ import DisGrooveBox from './components/apps/GrooveBox';
 import DisAboot from './components/apps/aboot/Aboot';
 import DisPong from './components/apps/pong/Pong';
 import DisQuantumCanvas from './components/apps/QuantumCanvas';
+import DisTerminal, { TERMINAL_APP_ID } from './components/apps/terminal/Terminal';
+import Terminal from './components/icons/Terminal';
 import QuantumCanvas from './components/icons/QuantumCanvas';
 import WebBrowser from './components/icons/WebBrowser';
 import MusicPlayer from './components/icons/MusicPlayer';
@@ -42,6 +44,15 @@ const apps: AppConfig[] = [
     disabled: false,
     desktop_shortcut: false,
     screen: <DisAboot/>,
+  },
+  {
+    id: TERMINAL_APP_ID,
+    title: "Terminal",
+    icon: <Terminal/>,
+    disabled: false,
+    desktop_shortcut: false,
+    defaultWindowSize: { width: 780, height: 500 },
+    screen: <DisTerminal/>,
   },
   {
     id: "web-browser",
