@@ -74,4 +74,20 @@ for n in tesseract orbit nebula smoke; do
 done
 ```
 
-`koi` and `moth` still need a video model: organic subjects do not render convincingly this way.
+`koi` and `moth` were generated with Kling 4.0 (Flash, 8 s, 1080p, 16:9) through Weave, with the
+prompts above, and the source MP4s are kept next to the converter in `generated/`. Two things
+mattered when converting them:
+
+- **`--black 28`**: a video model's black is never pure black (compression noise and a soft
+  vignette sit at 2–12% grey), and the ramp's first glyph starts at 0.5% grey, so without a floor
+  the whole frame fills with a haze of dots. The floor turns those cells into spaces.
+- **`--crop`**: models centre small subjects. The moth filled 10% of the frame, so it was cropped
+  to a 640×360 window (`--crop 300,120,940,480`) before converting; the koi only needed a light
+  trim (`--crop 80,45,1200,675`).
+
+```bash
+python3 convert_to_ascii.py generated/koi.mp4  --name koi  --columns 180 --fps 24 --black 28 \
+  --crop 80,45,1200,675 --out "$HOME/Documents/dev/goth-os/ascii-frames"
+python3 convert_to_ascii.py generated/moth.mp4 --name moth --columns 180 --fps 24 --black 28 \
+  --crop 300,120,940,480 --out "$HOME/Documents/dev/goth-os/ascii-frames"
+```

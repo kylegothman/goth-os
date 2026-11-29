@@ -29,6 +29,9 @@ export const BACKGROUNDS: Background[] = [
   { id: 'orbit', name: 'Orbit', fps: 24 },
   { id: 'nebula', name: 'Nebula', fps: 24 },
   { id: 'smoke', name: 'Smoke', fps: 24 },
+  // Generated with Kling 4.0 via Weave (Nov 2026), converted at 180 columns
+  { id: 'koi', name: 'Koi', fps: 24 },
+  { id: 'moth', name: 'Moth', fps: 24 },
 ];
 
 export const DEFAULT_BACKGROUND = BACKGROUNDS.find((bg) => bg.id === 'bubbles') ?? BACKGROUNDS[0];
