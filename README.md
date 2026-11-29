@@ -6,7 +6,7 @@ A retro desktop-themed portfolio site. Apps open in draggable, resizable windows
 
 ![The Goth OS desktop with the Bubbles ASCII background](docs/screenshots/desktop-bubbles.webp)
 
-![The Goldfish background, one of the colour sets, with the dock](docs/screenshots/desktop-goldfish.webp)
+![The Koi background, one of the colour sets, with the dock](docs/screenshots/desktop-koi.webp)
 
 ## Tech stack
 

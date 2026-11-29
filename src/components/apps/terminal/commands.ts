@@ -36,7 +36,7 @@ const FORTUNES = [
   'An unused ASCII frame is just a sphere waiting for its turn.',
   'Somewhere a goldfish is swimming across 300 frames of text.',
   'This whole desktop ships from a laptop in Richardson, TX.',
-  'There are 18 backgrounds. You have seen one.',
+  'There are 15 backgrounds. You have seen one.',
   'Pong has been waiting since 2023.',
 ];
 
