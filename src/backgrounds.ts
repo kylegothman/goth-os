@@ -23,6 +23,11 @@ export const BACKGROUNDS: Background[] = [
   { id: 'butterfly', name: 'Butterfly', fps: 30 },
   { id: 'planet', name: 'Planet', fps: 30 },
   { id: 'goldfish', name: 'Goldfish', fps: 30 },
+  // Procedural 16:9 loops (render_backgrounds.py next to the converter, Nov 2026)
+  { id: 'tesseract', name: 'Tesseract', fps: 24 },
+  { id: 'orbit', name: 'Orbit', fps: 24 },
+  { id: 'nebula', name: 'Nebula', fps: 24 },
+  { id: 'smoke', name: 'Smoke', fps: 24 },
 ];
 
 export const DEFAULT_BACKGROUND = BACKGROUNDS.find((bg) => bg.id === 'bubbles') ?? BACKGROUNDS[0];
