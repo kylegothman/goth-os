@@ -742,3 +742,45 @@ animation: rainbow-color-stroke 1s linear infinite;
 #si-bolt {
     animation: siBolt 1.2s linear infinite;
 }
+
+
+ /* ./////////////////////  quantum canvas  ///////////////////// */
+
+.qc-dot {
+    fill: #fff;
+    stroke: none;
+}
+
+.quantum-canvas:hover .qc-dot,
+.quantum-canvas:focus .qc-dot {
+    animation: rainbow-color-fill 1s linear infinite;
+}
+
+/* Each ring breathes outward a little later than the one inside it: a wavefront */
+.qc-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: qcBreathe 2.8s ease-in-out infinite;
+}
+
+#qc-ring-2 {
+    animation-delay: 0.35s;
+}
+
+#qc-ring-3 {
+    animation-delay: 0.7s;
+}
+
+#qc-core {
+    animation: qcCore 2.8s ease-in-out infinite;
+}
+
+@keyframes qcBreathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(1.1); opacity: 0.75; }
+}
+
+@keyframes qcCore {
+    0%, 100% { opacity: 1; }
+    40% { opacity: 0.55; }
+}
