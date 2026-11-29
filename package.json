@@ -5,7 +5,10 @@
   "type": "module",
   "homepage": "https://kylegothman.github.io/goth-os/",
   "scripts": {
+    "ascii": "node scripts/bundle-ascii.mjs",
+    "predev": "npm run ascii",
     "dev": "vite",
+    "prebuild": "npm run ascii",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "typecheck": "tsc",

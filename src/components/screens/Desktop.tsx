@@ -1,9 +1,11 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, type MouseEvent } from 'react';
 import SideBar from './SideBar';
 import apps from '../../apps.config';
 import Window from '../base/Window';
 import GothApp from '../base/GothApp';
+import ContextMenu from '../base/ContextMenu';
 import ASCIIAnimation from '../ASCIIAnimation';
+import { BACKGROUNDS, DEFAULT_BACKGROUND, loadSavedBackground, saveBackground, type Background } from '../../backgrounds';
 
 type WindowFlags = Record<string, boolean>;
 
@@ -20,6 +22,10 @@ export default function Desktop() {
   const [sideBarHidden, setSideBarHidden] = useState(false);
   /** Open windows in the order they were opened. */
   const [appStack, setAppStack] = useState<string[]>([]);
+
+  const [background, setBackground] = useState<Background>(loadSavedBackground);
+  const [pendingBackground, setPendingBackground] = useState<Background | null>(null);
+  const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null);
 
   const focus = useCallback((objId: string) => {
     setFocusedWindows((prev) =>
@@ -92,8 +98,42 @@ export default function Desktop() {
     focusLastOpenApp(appStack, minimized);
   };
 
+  // Right-click on the desktop itself (not on a window or the dock) opens the background menu.
+  const handleContextMenu = (e: MouseEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('.main-window, .dock-scroll')) return;
+    e.preventDefault();
+    setContextMenu({ x: e.clientX, y: e.clientY });
+  };
+
+  const closeContextMenu = useCallback(() => setContextMenu(null), []);
+
+  const chooseBackground = (next: Background) => {
+    setContextMenu(null);
+    if (next.id === background.id) return;
+    setPendingBackground(next);
+    setBackground(next);
+    saveBackground(next.id);
+  };
+
+  const handleBackgroundLoaded = useCallback((id: string) => {
+    setPendingBackground((pending) => (pending?.id === id ? null : pending));
+  }, []);
+
+  // A set that fails to load falls back to the default, once. If the default itself fails,
+  // whatever is on screen stays (no retry loop).
+  const handleBackgroundError = useCallback((id: string, error: unknown) => {
+    console.error(`Could not load background "${id}"`, error);
+    setPendingBackground(null);
+    if (id === DEFAULT_BACKGROUND.id) return;
+    setBackground(DEFAULT_BACKGROUND);
+    saveBackground(DEFAULT_BACKGROUND.id);
+  }, []);
+
   return (
-    <div className="h-full w-full flex flex-col items-end justify-start content-start flex-wrap-reverse pt-8 bg-transparent overflow-hidden overscroll-none window-parent">
+    <div
+      className="h-full w-full flex flex-col items-end justify-start content-start flex-wrap-reverse pt-8 bg-transparent overflow-hidden overscroll-none window-parent"
+      onContextMenu={handleContextMenu}
+    >
       <div className="absolute h-full w-full bg-transparent" data-context="desktop-area">
         {apps
           .filter((app) => !closedWindows[app.id])
@@ -114,10 +154,9 @@ export default function Desktop() {
       </div>
 
       <ASCIIAnimation
-        folderPath="/assets/spheres_output"
-        filePrefix="sphere_ascii"
-        frameCount={149}
-        frameRate={24}
+        background={background}
+        onLoaded={handleBackgroundLoaded}
+        onError={handleBackgroundError}
       />
 
       <SideBar
@@ -132,6 +171,27 @@ export default function Desktop() {
       {desktopApps.map((app) => (
         <GothApp key={app.id} name={app.title} id={app.id} icon={app.icon} openApp={openApp} />
       ))}
+
+      {pendingBackground && (
+        <div className="fixed bottom-3 right-4 z-40 font-vt323 text-lg text-gray-300 pointer-events-none">
+          Loading {pendingBackground.name}…
+        </div>
+      )}
+
+      {contextMenu && (
+        <ContextMenu
+          x={contextMenu.x}
+          y={contextMenu.y}
+          title="Background"
+          onClose={closeContextMenu}
+          items={BACKGROUNDS.map((bg) => ({
+            id: bg.id,
+            label: bg.name,
+            checked: bg.id === background.id,
+            onSelect: () => chooseBackground(bg),
+          }))}
+        />
+      )}
     </div>
   );
 }

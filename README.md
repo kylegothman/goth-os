@@ -39,6 +39,12 @@ The dev server runs at http://localhost:5173/goth-os/ (the site is served under 
 
 Copy `.env.example` to `.env.local` and set `VITE_GA_MEASUREMENT_ID` to a GA4 measurement ID. Analytics stay off while it is empty. `npm run deploy` builds locally, so the ID in `.env.local` is what ships.
 
+## Backgrounds
+
+Right-click (two-finger click) the desktop to pick an ASCII background. The frames live in `ascii-frames/<id>/` as zero-padded `.txt` files; `npm run ascii` (run automatically before `dev` and `build`) bundles each set into `public/assets/ascii/<id>.txt`, one request per background. The choice is remembered per browser.
+
+Colour sets also carry a `colors.png` sprite sheet (one pixel per character cell) and a `colors.json`; the bundler copies them alongside and the desktop paints each glyph with its cell colour via `background-clip: text`. Sets are produced from video with `convert_to_ascii.py` (kept outside this repo), which writes the frames, the sheet and the metadata in one go. To add a set, drop its folder into `ascii-frames/` and list it in `src/backgrounds.ts`.
+
 ## Adding an app
 
 Register it in `src/apps.config.tsx` with an id, title, dock icon, the screen component and an optional `defaultWindowSize`. Screens receive `WindowFocusContext` (true while their window is front-most) and should read the site volume from `VolumeContext` if they make sound — embedded pages get it by message, see `docs/embedded-audio.md`.
@@ -55,15 +61,15 @@ src/
     apps/             # one file or folder per app
     icons/            # inline SVG dock icons
     utils/            # Clock, Volume, Status
+ascii-frames/         # source frames for the desktop backgrounds (bundled by scripts/bundle-ascii.mjs)
 public/
-  assets/             # ASCII animation frames, icons
+  assets/             # icons, window symbols (and the generated ascii/ bundles)
   files/              # resume PDF
 docs/                 # content hand-off and integration notes
 ```
 
 ## Future plans
 
-- Background picker for the other ASCII animation sets
 - Additional apps
 - Ongoing UI refinements
 
