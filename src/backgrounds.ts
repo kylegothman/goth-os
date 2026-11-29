@@ -16,6 +16,7 @@ export const BACKGROUNDS: Background[] = [
   { id: 'circles', name: 'Circles', fps: 24 },
   { id: 'squares', name: 'Squares', fps: 24 },
   { id: 'bubbles', name: 'Bubbles', fps: 24 },
+  { id: 'bubbles-color', name: 'Bubbles (Color)', fps: 24 },
   { id: 'waves', name: 'Waves', fps: 24 },
   // Colour sets (converted Nov 2026; the bundle's own fps wins over this fallback)
   { id: 'jellyfish', name: 'Jellyfish', fps: 30 },
