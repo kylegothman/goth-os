@@ -27,7 +27,9 @@ export const BACKGROUNDS: Background[] = [
 
 export const DEFAULT_BACKGROUND = BACKGROUNDS.find((bg) => bg.id === 'bubbles') ?? BACKGROUNDS[0];
 
-const STORAGE_KEY = 'desktop-background';
+// Bumped (v1 → v2) when the default became Bubbles, so choices stored during the
+// picker's first days don't hide the new default. Bump again if the default changes.
+const STORAGE_KEY = 'desktop-background-v2';
 
 export function loadSavedBackground(): Background {
   try {

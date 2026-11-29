@@ -1,4 +1,5 @@
 import type { DesktopApi } from '../../base/DesktopContext';
+import { DEFAULT_BACKGROUND } from '../../../backgrounds';
 
 export type LineKind = 'out' | 'err' | 'hint' | 'accent';
 export interface Line {
@@ -110,7 +111,7 @@ export const COMMANDS: Command[] = [
     },
   },
   {
-    name: 'bg', usage: 'bg <name> | bg list', description: 'change the desktop background', aliases: ['wallpaper', 'background'],
+    name: 'bg', usage: 'bg <name> | bg list', description: 'change the desktop background (bg default resets it)', aliases: ['wallpaper', 'background'],
     run: ([name], { api }) => {
       if (!name || name === 'list') {
         return [
@@ -118,7 +119,7 @@ export const COMMANDS: Command[] = [
           ...api.backgrounds.map((b) => out(`  ${b.id.padEnd(12)} ${b.id === api.background.id ? '← current' : ''}`)),
         ];
       }
-      const bg = findBackground(api, name);
+      const bg = name === 'default' ? DEFAULT_BACKGROUND : findBackground(api, name);
       if (!bg) return [err(`no such background: ${name}`), hint('bg list shows them all')];
       if (bg.id === api.background.id) return [out(`${bg.name} is already up`)];
       api.setBackground(bg);
@@ -215,7 +216,7 @@ export function completions(input: string, api: DesktopApi): string[] {
   const c = findCommand(cmd);
   if (!c) return [];
   if (['open', 'close'].includes(c.name)) return api.apps.map((a) => a.id).filter((id) => id.startsWith(partial));
-  if (c.name === 'bg') return ['list', ...api.backgrounds.map((b) => b.id)].filter((id) => id.startsWith(partial));
+  if (c.name === 'bg') return ['list', 'default', ...api.backgrounds.map((b) => b.id)].filter((id) => id.startsWith(partial));
   return [];
 }
 
