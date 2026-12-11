@@ -7,15 +7,15 @@ Nothing here is imported by the app; the live icon is still the placeholder ring
 
 | File | Concept | One line |
 | --- | --- | --- |
-| `CircoDial.tsx` | A — Dial | One ring with a sweeping clock hand and a trailing yellow arc: a Circo pad mid-loop. |
-| `CircoGrid.tsx` | B — Grid | Six pad rings in two rows, one lit pink with a short hand: a slice of Circo's grid. |
-| `CircoTile.tsx` | C — Tile | A fluorescent-yellow tile with a hand-drawn black loop and a pink dot where the pen lifts. |
+| `CircoOutline.tsx` | A — Outline | The logo's tile and hand-drawn face as white single strokes, the way the Terminal and Calculator icons are drawn. Monochrome. |
+| `CircoGlitch.tsx` | B — Glitch | The face alone, large like Pong and Invaders, with the logo's chromatic offset kept as pink and cyan shadows that drift idle. |
+| `CircoPlaying.tsx` | C — Playing | The outlined tile and smile, with the eyes replaced by two Circo pads mid-loop: rings, sweeping hands, yellow arcs, pink pivots. |
 
 `preview.png` shows all three at dock size (100 px wide, 72 px on short viewports), at 4×, and in
 place at the bottom of the dock on the Goth OS desktop.
 
-Original artwork: nothing is traced from the Circo logo (`src/logoPath.ts` in the circo repo),
-and none of them is a smiley face.
+All three follow the Circo logo (a hand-drawn face on a square tile) redrawn for the dock; the
+paths are drawn fresh, nothing is traced from `src/logoPath.ts` in the circo repo.
 
 ## Wiring the chosen one
 
