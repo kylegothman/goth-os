@@ -1,11 +1,21 @@
 import '../svg.css';
 
-/** Placeholder dock icon for Circo: a plain ring, until a final icon is chosen (see design/circo-icons/). */
+/**
+ * Dock icon for Circo: the app's hand-drawn face, redrawn as white line art like the other
+ * icons, inside a hand-drawn circle instead of the logo's square tile (Kyle's call).
+ * The paths are drawn fresh, not traced from the Circo logo. Concepts kept in design/circo-icons/.
+ */
 export default function Circo() {
   return (
     <div className="circo-icon">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
-        <circle className="circo-ring" cx="80" cy="80" r="46" />
+        <path
+          className="circo-ring"
+          d="M80 22 C 112 21, 139 48, 138 80 C 137 113, 111 139, 80 138 C 48 139, 21 112, 22 80 C 23 47, 48 21, 80 22 Z"
+        />
+        <path className="circo-eye" d="M60 53 C 66 53, 69 60, 68 69 C 67 78, 63 83, 59 83 C 54 83, 51 76, 52 67 C 53 59, 56 53, 60 53 Z" />
+        <path className="circo-eye" d="M100 51 C 106 51, 109 59, 108 67 C 107 76, 103 81, 99 81 C 94 81, 91 74, 92 65 C 93 57, 95 51, 100 51 Z" />
+        <path className="circo-mouth" d="M48 96 C 64 102, 98 102, 114 94 M48 96 C 58 124, 104 122, 114 94" />
       </svg>
     </div>
   );

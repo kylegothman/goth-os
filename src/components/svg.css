@@ -363,16 +363,26 @@ svg {
 
  
 
-  /* ./////////////////////   Circo (placeholder)  ///////////////////// */
+  /* ./////////////////////   Circo  ///////////////////// */
 
-.circo-ring {
+.circo-ring,
+.circo-mouth {
     fill: none;
     stroke: #fff;
     stroke-width: 3px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.circo-eye {
+    fill: #fff;
+    stroke: none;
 }
 
 .circo-icon:hover .circo-ring,
-.circo-icon:focus .circo-ring {
+.circo-icon:hover .circo-mouth,
+.circo-icon:focus .circo-ring,
+.circo-icon:focus .circo-mouth {
     animation: rainbow-color-stroke 1s linear infinite;
 }
 
