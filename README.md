@@ -1,6 +1,6 @@
 # Goth OS
 
-A retro desktop-themed portfolio site. Apps open in draggable, resizable windows over an animated ASCII background: an about page, a terminal that drives the desktop (open/close apps, change the background) with a guided tour, a web browser, Pong, 3D Space Invaders (a Three.js port of the Java/JOGL original), Quantum Canvas (a quantum circuit composer embedded from its own deployment), a calculator, a music player, and a groove box.
+A retro desktop-themed portfolio site. Apps open in draggable, resizable windows over an animated ASCII background: an about page, a terminal that drives the desktop (open/close apps, change the background) with a guided tour, a web browser, Pong, 3D Space Invaders (a Three.js port of the Java/JOGL original), Quantum Canvas (a quantum circuit composer embedded from its own deployment), a calculator, a music player, and [Circo](https://kylegothman.github.io/circo/) (a clip launcher embedded from its own deployment).
 
 **Live:** https://kylegothman.github.io/goth-os/
 

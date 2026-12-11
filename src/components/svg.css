@@ -363,85 +363,18 @@ svg {
 
  
 
-  /* ./////////////////////   Drum Machine  ///////////////////// */
+  /* ./////////////////////   Circo (placeholder)  ///////////////////// */
 
-svg:hover .dm-cls-1,
-svg:focus .dm-cls-1 {
-    animation: rainbow-color-fill 1s linear infinite;
-  }
-
-.dm-container:hover .dm-cls-2,
-.dm-container:focus .dm-cls-2,
-.dm-container:hover .dm-cls-3,
-.dm-container:focus .dm-cls-3 {
-animation: rainbow-color-stroke 1s linear infinite;
-    }
-    
-
-  .dm-cls-1, .dm-cls-2, .dm-cls-3 {
-    stroke: #fff;
-    stroke-miterlimit: 10;
-  }
-
-  .dm-cls-2 {
-    stroke-width: 2px;
-  }
-
-  .dm-cls-2, .dm-cls-3 {
+.circo-ring {
     fill: none;
-  }
-
-  .dm-cls-1 {
-    animation: pulse 4s infinite; 
+    stroke: #fff;
+    stroke-width: 3px;
 }
 
-@keyframes pulse {
-    0%, 100% {
-        fill: #FFF
-    }
-    50% {
-        fill: #FFF;
-        opacity: 0.1;
-    }
+.circo-icon:hover .circo-ring,
+.circo-icon:focus .circo-ring {
+    animation: rainbow-color-stroke 1s linear infinite;
 }
-
-#wsq-01 {
-    animation-delay: 0s;
-  }
-#wsq-02 {
-    animation-delay: 0.3s;
-  }
-#wsq-03 {
-    animation-delay: 0.6s;
-  }
-#wsq-04 {
-    animation-delay: 0.9s;
-  }
-#wsq-05 {
-    animation-delay: 1.2s;
-  }
-#wsq-06 {
-    animation-delay: 1.5s;
-  }
-#wsq-07 {
-    animation-delay: 1.8s;
-  }
-#wsq-08 {
-    animation-delay: 2.1s;
-  }
-#wsq-09 {
-    animation-delay: 2.4s;
-  }
-#wsq-10 {
-    animation-delay: 2.7s;
-  }
-#wsq-11 {
-    animation-delay: 3s;
-  }
-#wsq-12 {
-    animation-delay: 3.3s;
-  }
-
 
  /* ./////////////////////   Music Player  ///////////////////// */
 
