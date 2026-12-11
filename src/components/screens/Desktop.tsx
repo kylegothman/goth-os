@@ -14,6 +14,10 @@ const initialFlags = (value: boolean): WindowFlags =>
   Object.fromEntries(apps.map((app) => [app.id, value]));
 
 const desktopApps = apps.filter((app) => app.desktop_shortcut);
+const appsById = new Map(apps.map((app) => [app.id, app]));
+
+/** Below this viewport width an app with `smallScreenUrl` opens in a new tab instead of a window. */
+const SMALL_SCREEN_PX = 700;
 
 export default function Desktop() {
   const [closedWindows, setClosedWindows] = useState<WindowFlags>(() => initialFlags(true));
@@ -62,6 +66,12 @@ export default function Desktop() {
   };
 
   const openApp = useCallback((objId: string) => {
+    const externalUrl = appsById.get(objId)?.smallScreenUrl;
+    if (externalUrl && window.innerWidth < SMALL_SCREEN_PX) {
+      window.open(externalUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     if (minimizedWindows[objId]) {
       focus(objId);
       // Scoped to the desktop area: dock icons are inline SVGs whose exported ids can clash with window ids.
@@ -158,6 +168,7 @@ export default function Desktop() {
               id={app.id}
               screen={app.screen}
               defaultSize={app.defaultWindowSize}
+              minSize={app.minWindowSize}
               closed={closeApp}
               focus={focus}
               isFocused={focusedWindows[app.id]}

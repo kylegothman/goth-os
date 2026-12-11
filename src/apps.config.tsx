@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import DisMusicPlayer from './components/apps/MusicPlayer';
 import DisWebBrowser from './components/apps/WebBrowser';
-import DisGrooveBox from './components/apps/GrooveBox';
+import DisCirco, { CIRCO_URL } from './components/apps/Circo';
 import DisAboot from './components/apps/aboot/Aboot';
 import DisPong from './components/apps/pong/Pong';
 import DisQuantumCanvas from './components/apps/QuantumCanvas';
@@ -10,7 +10,7 @@ import Terminal from './components/icons/Terminal';
 import QuantumCanvas from './components/icons/QuantumCanvas';
 import WebBrowser from './components/icons/WebBrowser';
 import MusicPlayer from './components/icons/MusicPlayer';
-import GrooveBox from './components/icons/GrooveBox';
+import Circo from './components/icons/Circo';
 import Calculator from './components/icons/Calculator';
 import Aboot from './components/icons/Aboot';
 import Pong from './components/icons/Pong';
@@ -33,6 +33,13 @@ export interface AppConfig {
   desktop_shortcut: boolean;
   /** Window size when opened (CSS px). Omit for the viewport-relative default. */
   defaultWindowSize?: WindowPixelSize;
+  /** Smallest size the window may be resized to (CSS px). Defaults to 320 x 240. */
+  minWindowSize?: WindowPixelSize;
+  /**
+   * On small screens (narrower than Desktop's SMALL_SCREEN_PX) the icon opens this URL in a new
+   * tab instead of a window — for embedded apps too cramped to use inside a phone-sized frame.
+   */
+  smallScreenUrl?: string;
   screen: ReactNode;
 }
 
@@ -114,12 +121,16 @@ const apps: AppConfig[] = [
     ),
   },
   {
-    id: "GrooveBox",
-    title: "GrooveBox",
-    icon: <GrooveBox/>,
+    id: "circo",
+    title: "Circo",
+    icon: <Circo/>,
     disabled: false,
     desktop_shortcut: false,
-    screen: <DisGrooveBox/>,
+    // Circo switches to its two-column layout at 900 px wide and needs at least 420 px.
+    defaultWindowSize: { width: 960, height: 760 },
+    minWindowSize: { width: 420, height: 320 },
+    smallScreenUrl: CIRCO_URL,
+    screen: <DisCirco/>,
   },
 ];
 

@@ -110,7 +110,7 @@ Each card has exactly these fields:
 | `description` | 1–3 bullets, roughly 15–35 words each | plain voice, no marketing; see the examples below |
 | `domains` | 2–4 short tags | tags with a colour already: `typescript`, `javascript`, `react`, `tailwindcss`, `python`, `postgresql`, `ai`, `sass`, `html5`. A new tag renders grey until a colour is added (one line); `three.js` would be a natural new one |
 
-Also say **where in the list** it goes. Current order, top to bottom: Autonomous Trading System (May 2026), Hammerpick (Sep 2026), QuantumCanvas (Apr 2026), 3D Space Invaders (Jul 2026), Goth-OS Portfolio (Apr 2023), Groove Box (Apr 2023), See-Food (Feb 2023).
+Also say **where in the list** it goes. Current order, top to bottom: Autonomous Trading System (May 2026), Hammerpick (Sep 2026), QuantumCanvas (Apr 2026), 3D Space Invaders (Jul 2026), Goth-OS Portfolio (Apr 2023), Circo (Dec 2026), See-Food (Feb 2023).
 
 Worth working into the copy: it is playable inside Goth OS itself (the 3D Space Invaders card already says "playable right here on the Goth OS desktop"), plus the README's distinctive points — a deterministic simulation kept separate from the Three.js view, no asset files (every model and sound is generated in code), a single-file build, and the balance bot that plays full seasons.
 

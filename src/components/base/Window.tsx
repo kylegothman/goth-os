@@ -17,6 +17,8 @@ interface WindowProps {
   title: string;
   screen: ReactNode;
   defaultSize?: WindowPixelSize;
+  /** Smallest size the user may resize to; defaults to MIN_WIDTH_PX x MIN_HEIGHT_PX. */
+  minSize?: WindowPixelSize;
   closed: (id: string) => void;
   focus: (id: string) => void;
   isFocused: boolean;
@@ -61,9 +63,11 @@ const startPositionFor = (size: WindowSize) => ({
 });
 
 export default function Window({
-  id, title, screen, defaultSize, closed, focus, isFocused, hideSideBar, hasMinimized,
+  id, title, screen, defaultSize, minSize, closed, focus, isFocused, hideSideBar, hasMinimized,
 }: WindowProps) {
   const nodeRef = useRef<HTMLDivElement>(null);
+  const minWidthPx = minSize?.width ?? MIN_WIDTH_PX;
+  const minHeightPx = minSize?.height ?? MIN_HEIGHT_PX;
   const [cursorType, setCursorType] = useState('cursor-default');
   const [size, setSize] = useState<WindowSize>(() => initialSizeFor(defaultSize));
   const [startPosition] = useState(() => startPositionFor(size));
@@ -207,10 +211,10 @@ export default function Window({
     const onMove = (ev: PointerEvent) => {
       const width = axis === 'y'
         ? start.width
-        : clamp(start.width + (ev.clientX - start.x), MIN_WIDTH_PX, window.innerWidth - start.left);
+        : clamp(start.width + (ev.clientX - start.x), minWidthPx, window.innerWidth - start.left);
       const height = axis === 'x'
         ? start.height
-        : clamp(start.height + (ev.clientY - start.y), MIN_HEIGHT_PX, window.innerHeight - start.top);
+        : clamp(start.height + (ev.clientY - start.y), minHeightPx, window.innerHeight - start.top);
       applySize({ width: (width / window.innerWidth) * 100, height: (height / window.innerHeight) * 100 });
     };
 
@@ -242,7 +246,7 @@ export default function Window({
       <div
         ref={nodeRef}
         id={id}
-        style={{ width: `${size.width}%`, height: `${size.height}%` }}
+        style={{ width: `${size.width}%`, height: `${size.height}%`, minWidth: minWidthPx, minHeight: minHeightPx }}
         onPointerDownCapture={focusWindow}
         className={[
           cursorType,
@@ -250,7 +254,7 @@ export default function Window({
           maximized ? 'duration-300' : '',
           rounding,
           isFocused ? 'z-30' : 'z-20 notFocused',
-          'main-window absolute window-shadow min-w-[320px] min-h-[240px]',
+          'main-window absolute window-shadow',
         ].join(' ')}
       >
         <div className={`h-full w-full flex flex-col overflow-hidden border border-t-0 border-black border-opacity-40 ${rounding}`}>

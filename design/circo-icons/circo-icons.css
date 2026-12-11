@@ -1,0 +1,118 @@
+/* Circo icon mockups. Not loaded by the app: pick one, then move its rules into src/components/svg.css
+   (which already defines the rainbow-color-stroke keyframes the hover states use). */
+
+/* ---- A: Outline ---- */
+
+.co-tile,
+.co-mouth {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.co-eye {
+  fill: #fff;
+  stroke: none;
+}
+
+.circo-outline:hover .co-tile,
+.circo-outline:hover .co-mouth,
+.circo-outline:focus .co-tile,
+.circo-outline:focus .co-mouth {
+  animation: rainbow-color-stroke 1s linear infinite;
+}
+
+/* ---- B: Glitch ---- */
+
+.cg-mouth {
+  fill: none;
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cg-white .cg-eye { fill: #fff; }
+.cg-white .cg-mouth { stroke: #fff; }
+
+.cg-pink .cg-eye { fill: #ff3d8b; }
+.cg-pink .cg-mouth { stroke: #ff3d8b; }
+.cg-cyan .cg-eye { fill: #19e3ff; }
+.cg-cyan .cg-mouth { stroke: #19e3ff; }
+
+.cg-pink {
+  transform: translate(-3px, 2px);
+  animation: cgDriftPink 3.2s ease-in-out infinite;
+}
+
+.cg-cyan {
+  transform: translate(3px, -2px);
+  animation: cgDriftCyan 3.2s ease-in-out infinite;
+}
+
+.circo-glitch:hover .cg-white .cg-mouth,
+.circo-glitch:focus .cg-white .cg-mouth {
+  animation: rainbow-color-stroke 1s linear infinite;
+}
+
+@keyframes cgDriftPink {
+  0%, 100% { transform: translate(-3px, 2px); }
+  50% { transform: translate(-1.5px, 3px); }
+}
+
+@keyframes cgDriftCyan {
+  0%, 100% { transform: translate(3px, -2px); }
+  50% { transform: translate(1.5px, -3px); }
+}
+
+/* ---- C: Playing ---- */
+
+.cp-tile,
+.cp-mouth,
+.cp-ring {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cp-arc {
+  fill: none;
+  stroke: #e8ff1a;
+  stroke-width: 3.5px;
+  /* 110° of a 2π·14 circumference */
+  stroke-dasharray: 26.9 88;
+}
+
+.cp-hand {
+  stroke: #fff;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+}
+
+.cp-pivot {
+  fill: #ff3d8b;
+}
+
+.cp-sweep {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cpSweep 6s linear infinite;
+}
+
+.cp-sweep-late {
+  animation-delay: -1.5s;
+}
+
+.circo-playing:hover .cp-tile,
+.circo-playing:hover .cp-mouth,
+.circo-playing:focus .cp-tile,
+.circo-playing:focus .cp-mouth {
+  animation: rainbow-color-stroke 1s linear infinite;
+}
+
+@keyframes cpSweep {
+  to { transform: rotate(360deg); }
+}

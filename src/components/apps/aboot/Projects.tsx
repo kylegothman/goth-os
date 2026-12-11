@@ -80,13 +80,13 @@ const project_list: Project[] = [
         domains: ["javascript", "react", "tailwindcss"],
     },
     {
-        name: "Groove Box",
-        date: "Apr 2023",
-        link: "https://github.com/kylegothman/groove-box",
+        name: "Circo",
+        date: "Dec 2026",
+        link: "https://github.com/kylegothman/circo",
         description: [
-            "A 16 beat step sequencer built using the ToneJS library",
+            "A clip launcher for the browser: four rows of loops and two rows of one-shots across six scenes, kept in time by Tone.js. Playable right here on the Goth OS desktop, or at kylegothman.github.io/circo",
         ],
-        domains: ["javascript", "sass"],
+        domains: ["typescript", "react"],
     },
     {
         name: "See-Food",
